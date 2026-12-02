@@ -2,7 +2,7 @@ import f from'node:fs';
 const E=c=>({e:c}),e=v=>v&&typeof v.e=='string',F=x=>e(x)?x:isFinite(x)?x:E('#NUM!'),R=/^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
 let m,u;
 const N=v=>typeof v=='number'?v:v===null?0:e(v)?v:typeof v=='boolean'?+v:(m=R.exec(v))?m[2]?+m[1]/100:+m[1]:E('#VALUE!');
-const T=v=>typeof v=='string'?v:v===null?'':e(v)?v:typeof v=='boolean'?(v?'TRUE':'FALSE'):v===0?'0':String(+v.toPrecision(15));
+const T=v=>typeof v=='string'?v:v===null?'':e(v)?v:typeof v=='boolean'?(v?'TRUE':'FALSE'):String(+v.toPrecision(15));
 const B=v=>typeof v=='boolean'?v:e(v)?v:v===null?false:typeof v=='number'?v!==0:(u=v.toUpperCase())=='TRUE'?true:u=='FALSE'?false:E('#VALUE!');
 const K=v=>typeof v=='number'?0:typeof v=='string'?1:2;
 const z=(v,w)=>v===null?(typeof w=='number'?0:typeof w=='string'?'':false):v;
@@ -14,7 +14,7 @@ const bn=(n,o)=>()=>{let a=n();while(t[i]&&t[i][0]=='o'&&o.includes(t[i][1])){co
 const pr=()=>{const k=t[i++];if(!k)throw 0;if(k[0]=='l')return k;if(k[0]=='r'){const p=k[1].split(':'),c=z=>[z.charCodeAt(0)-64,+z.slice(1)],a=c(p[0]);if(p.length<2)return['r',a[0],a[1]];const b=c(p[1]);return['g',Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])]}if(k[0]=='w'){if(q('(')){i++;const a=[];if(!q(')')){a.push(cp());while(q(',')){i++;a.push(cp())}}if(!q(')'))throw 0;i++;return['f',k[1],a]}return k}if(k[1]=='('){const a=cp();if(!q(')'))throw 0;i++;return a}throw 0};
 const un=()=>{if(q('-')||q('+'))return['u',t[i++][1],un()];return pr()};
 const pc=()=>{let a=un();while(q('%')){i++;a=['p',a]}return a};
-let cp=pc;for(const o of['^','*/','+-','&','=<><><=>='])cp=bn(cp,o);
+let cp=pc;for(const o of['^','*/','+-','&','<=><>='])cp=bn(cp,o);
 const w=cp();if(i<t.length)throw 0;return w}
 const cf=s=>s[0]=="'"?s.slice(1):s=='TRUE'?true:s=='FALSE'?false:/^-?\d+(\.\d+)?$/.test(s)?+s:s;
 const M=v=>e(v)?v.e:typeof v=='boolean'?(v?'TRUE':'FALSE'):typeof v=='string'?JSON.stringify(v):v===null?'0':String(v||0);
